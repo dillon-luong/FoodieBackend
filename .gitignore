@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+
+# Environment-specific settings (contains real credentials)
+appsettings.Development.json
+
+# dotnet
+*.suo
+*.userprefs
+
+# OS
+.DS_Store
+Thumbs.db

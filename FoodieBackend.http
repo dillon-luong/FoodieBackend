@@ -1,0 +1,13 @@
+@FoodieBackend_HostAddress = http://localhost:5142
+
+GET {{FoodieBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+POST {{FoodieBackend_HostAddress}}/api/places
+Content-Type: application/json
+
+{
+    "Name": "test name",
+    "Address": "123 test address"
+}
