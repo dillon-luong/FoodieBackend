@@ -6,17 +6,29 @@ public class Review
 {
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
-    public required string Id { get; set; }
-    public required string PlaceId { get; set; }
-    // public Place? Place { get; set; }
-    public required string UserId { get; set; }
-    // public User? User { get; set; }
+    public string Id { get; set; } = null!;
 
-    [Range(1, 5)] public double Rating { get; set; }
+    [BsonRepresentation(BsonType.ObjectId)]
+    [BsonElement("placeId")]
+    public required string PlaceId { get; set; }
+
+    [BsonElement("userId")]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public required string UserId { get; set; }
+
+    [BsonElement("rating")]
+    public required double Rating { get; set; }
+
+    [BsonElement("notes")]
     public string? Notes { get; set; }
-    public List<string>? PhotoUrls { get; set; } // S3 keys
+    // public List<string>? PhotoUrls { get; set; } // S3 keys
+
+    [BsonElement("itemsOrdered")]
     public List<string>? ItemsOrdered { get; set; }
-    public int? NumPeople { get; set; }
+
+    [BsonElement("totalPrice")]
     public double? TotalPrice { get; set; }
-    public DateTime VisitedAt { get; set; }
+
+    [BsonElement("visitedAt")]
+    public DateTime CreatedAt { get; set; }
 }

@@ -21,6 +21,8 @@ builder.Services.AddScoped<IPlaceRepository, PlaceRepository>();
 builder.Services.AddScoped<PlaceService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
+builder.Services.AddScoped<ReviewService>();
 
 // defines rules for what is a valid auth token
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

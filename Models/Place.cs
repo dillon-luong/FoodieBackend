@@ -15,7 +15,6 @@ public class Place
     // public GeoJsonPoint<GeoJson2DGeographicCoordinates>? Location { get; set; }  // for "near me"
     [BsonElement("addedByUserId")]
     public required string AddedByUserId { get; set; }
-    // public User? User { get; set; }
 
     [BsonElement("createdAt")]
     public DateTime CreatedAt { get; set; }
