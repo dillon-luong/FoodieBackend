@@ -16,5 +16,10 @@ public class ExceptionMiddleware(RequestDelegate next)
             context.Response.StatusCode = 403;
             await context.Response.WriteAsJsonAsync(new { error = e.Message });
         }
+        catch (ConflictException e)
+        {
+            context.Response.StatusCode = 409;
+            await context.Response.WriteAsJsonAsync(new { error = e.Message });
+        }
     }
 }

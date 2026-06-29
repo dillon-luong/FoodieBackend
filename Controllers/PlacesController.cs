@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -26,17 +28,20 @@ public class PlacesController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     public async Task<IActionResult> Create([FromBody] CreatePlaceRequest request)
     {
-        // once I add JWT auth, pull userid from token claims instead
-        var place = await _service.CreateAsync(request, userId: "temp");
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var place = await _service.CreateAsync(request, userId!);
         return CreatedAtAction(nameof(GetById), new { id = place.Id }, PlaceResponse.FromPlace(place));
     }
 
     [HttpDelete("{id}")]
+    [Authorize]
     public async Task<IActionResult> Delete(string id)
     {
-        await _service.DeleteAsync(userId: "temp", id);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        await _service.DeleteAsync(userId!, id);
         return NoContent();
     }
 }
