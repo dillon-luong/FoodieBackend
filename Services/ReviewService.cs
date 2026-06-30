@@ -5,12 +5,18 @@ public class ReviewService
     private readonly IReviewRepository _reviewRepo;
     private readonly IPlaceRepository _placeRepo;
     private readonly IUserRepository _userRepo;
+    private readonly GooglePlaceService _googlePlaceService;
 
-    public ReviewService(IReviewRepository reviewRepo, IPlaceRepository placeRepo, IUserRepository userRepo)
+    public ReviewService(
+        IReviewRepository reviewRepo,
+        IPlaceRepository placeRepo,
+        IUserRepository userRepo,
+        GooglePlaceService googlePlaceService)
     {
         _reviewRepo = reviewRepo;
         _placeRepo = placeRepo;
         _userRepo = userRepo;
+        _googlePlaceService = googlePlaceService;
     }
 
     public async Task<List<ReviewResponse>> GetAllAsync()
@@ -18,9 +24,7 @@ public class ReviewService
         var reviews = await _reviewRepo.GetAllAsync();
         var tasks = reviews.Select(async r =>
         {
-            var place = await _placeRepo.GetByIdAsync(r.PlaceId)
-                ?? throw new NotFoundException($"Place {r.PlaceId} not found");
-
+            var place = await _googlePlaceService.GetPlaceDetailsAsync(r.GooglePlaceId);
             var user = await _userRepo.GetByIdAsync(r.UserId)
                 ?? throw new NotFoundException($"User {r.UserId} not found");
 
@@ -37,9 +41,7 @@ public class ReviewService
         if (existing is null)
             throw new NotFoundException($"Review {id} not found");
 
-        var place = await _placeRepo.GetByIdAsync(existing.PlaceId)
-            ?? throw new NotFoundException($"Place {existing.PlaceId} not found");
-
+        var place = await _googlePlaceService.GetPlaceDetailsAsync(existing.GooglePlaceId);
         var user = await _userRepo.GetByIdAsync(existing.UserId)
             ?? throw new NotFoundException($"User {existing.UserId} not found");
 
@@ -48,15 +50,13 @@ public class ReviewService
 
     public async Task<ReviewResponse> CreateAsync(CreateReviewRequest request, string userId)
     {
-        var place = await _placeRepo.GetByIdAsync(request.PlaceId)
-            ?? throw new NotFoundException($"Place {request.PlaceId} not found");
-
+        var place = await _googlePlaceService.GetPlaceDetailsAsync(request.GooglePlaceId);
         var user = await _userRepo.GetByIdAsync(userId)
             ?? throw new NotFoundException($"User {userId} not found");
 
         var review = new Review
         {
-            PlaceId = request.PlaceId,
+            GooglePlaceId = request.GooglePlaceId,
             UserId = userId,
             Rating = request.Rating,
             Notes = request.Notes,
@@ -85,9 +85,7 @@ public class ReviewService
 
         await _reviewRepo.UpdateAsync(id, existing);
 
-        var place = await _placeRepo.GetByIdAsync(existing.PlaceId)
-        ?? throw new NotFoundException($"Place {existing.PlaceId} not found");
-
+        var place = await _googlePlaceService.GetPlaceDetailsAsync(existing.GooglePlaceId);
         var user = await _userRepo.GetByIdAsync(existing.UserId)
             ?? throw new NotFoundException($"User {existing.UserId} not found");
 

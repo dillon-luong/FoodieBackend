@@ -9,8 +9,8 @@ public class Review
     public string Id { get; set; } = null!;
 
     [BsonRepresentation(BsonType.ObjectId)]
-    [BsonElement("placeId")]
-    public required string PlaceId { get; set; }
+    [BsonElement("googlePlaceId")]
+    public required string GooglePlaceId { get; set; }
 
     [BsonElement("userId")]
     [BsonRepresentation(BsonType.ObjectId)]

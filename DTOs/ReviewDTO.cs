@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 public class CreateReviewRequest
 {
     [Required]
-    public required string PlaceId { get; set; }
+    public required string GooglePlaceId { get; set; }
 
     [Range(1, 5)]
     [Required]
@@ -34,7 +34,7 @@ public class ReviewResponse
 {
     public required string Id { get; set; }
 
-    public required string PlaceId { get; set; }
+    public required string GooglePlaceId { get; set; }
     public required string PlaceName { get; set; }
 
     public required string UserId { get; set; }
@@ -55,7 +55,7 @@ public class ReviewResponse
         return new ReviewResponse
         {
             Id = review.Id,
-            PlaceId = review.PlaceId,
+            GooglePlaceId = review.GooglePlaceId,
             PlaceName = placeName,
             UserId = review.UserId,
             UserName = userName,

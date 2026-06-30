@@ -1,13 +1,38 @@
 @FoodieBackend_HostAddress = http://localhost:5142
+@Test_PlaceId = "6a4194a15103272f187cf975"
+@Test_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjZhNDQxOTY5NmQ2ODcyMWE1ZTIxNTY4YiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJ0ZXN0dXNlciIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InRlc3RAZXhhbXBsZS5jb20iLCJleHAiOjE3ODI5MzQyNzYsImlzcyI6IkZvb2RpZUFwcCIsImF1ZCI6IkZvb2RpZUFwcCJ9.wdYAW-5omcUYGLBPvNkc_Uml1SoaS34Ejxc5DM8tcB0
 
-GET {{FoodieBackend_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
-POST {{FoodieBackend_HostAddress}}/api/places
+### Register
+POST {{FoodieBackend_HostAddress}}/api/auth/register
 Content-Type: application/json
 
 {
-    "Name": "test name",
-    "Address": "123 test address"
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "password123"
 }
+
+### Login
+POST {{FoodieBackend_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Create review (paste token below)
+POST {{FoodieBackend_HostAddress}}/api/reviews
+Content-Type: application/json
+Authorization: Bearer {{Test_Token}}
+
+{
+  "placeId": {{Test_PlaceId}},
+  "rating": 4.5,
+  "notes": "Great spot"
+}
+
+@Test_ReviewId = 6a441ba16d68721a5e21568d
+### Get review
+GET {{FoodieBackend_HostAddress}}/api/reviews/{{Test_ReviewId}}
+Authorization: Bearer {{Test_Token}}

@@ -12,7 +12,7 @@ public class ReviewRepository : IReviewRepository
 
         // indexes
         var placeIndex = new CreateIndexModel<Review>(
-            Builders<Review>.IndexKeys.Ascending(r => r.PlaceId));
+            Builders<Review>.IndexKeys.Ascending(r => r.GooglePlaceId));
         var userIndex = new CreateIndexModel<Review>(
             Builders<Review>.IndexKeys.Ascending(r => r.UserId));
 
@@ -32,7 +32,7 @@ public class ReviewRepository : IReviewRepository
         await _reviews.Find(r => r.Id == id).FirstOrDefaultAsync();
 
     public async Task<List<Review>> GetByPlaceIdAsync(string placeId) =>
-        await _reviews.Find(r => r.PlaceId == placeId).ToListAsync();
+        await _reviews.Find(r => r.GooglePlaceId == placeId).ToListAsync();
 
     public async Task<List<Review>> GetByUserIdAsync(string userId) =>
         await _reviews.Find(r => r.UserId == userId).ToListAsync();

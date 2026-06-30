@@ -8,7 +8,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 // register db
 // bind mongoDB config section to settings class, pulled from appSettings json files
-builder.Services.Configure<MongoDBSettings>(builder.Configuration.GetSection("MongoDB"));
+// class makes vals strongly typed, typo free, and restrictions ensure deployment requires these are set properly
+builder.Services.AddOptions<MongoDBSettings>()
+    .Bind(builder.Configuration.GetSection("MongoDB"))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddOptions<GoogleSettings>()
+    .Bind(builder.Configuration.GetSection("Google"))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 // register singleton MongoClient (how I talk to Mongo db)
 builder.Services.AddSingleton<IMongoClient>(sp =>
 {
@@ -23,6 +31,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
 builder.Services.AddScoped<ReviewService>();
+builder.Services.AddHttpClient<GooglePlaceService>();
 
 // defines rules for what is a valid auth token
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
