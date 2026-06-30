@@ -3,18 +3,15 @@ using System.Text.RegularExpressions;
 public class ReviewService
 {
     private readonly IReviewRepository _reviewRepo;
-    private readonly IPlaceRepository _placeRepo;
     private readonly IUserRepository _userRepo;
     private readonly GooglePlaceService _googlePlaceService;
 
     public ReviewService(
         IReviewRepository reviewRepo,
-        IPlaceRepository placeRepo,
         IUserRepository userRepo,
         GooglePlaceService googlePlaceService)
     {
         _reviewRepo = reviewRepo;
-        _placeRepo = placeRepo;
         _userRepo = userRepo;
         _googlePlaceService = googlePlaceService;
     }
