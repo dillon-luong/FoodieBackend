@@ -1,6 +1,6 @@
 @FoodieBackend_HostAddress = http://localhost:5142
-@Test_PlaceId = "6a4194a15103272f187cf975"
-@Test_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjZhNDQxOTY5NmQ2ODcyMWE1ZTIxNTY4YiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJ0ZXN0dXNlciIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InRlc3RAZXhhbXBsZS5jb20iLCJleHAiOjE3ODI5MzQyNzYsImlzcyI6IkZvb2RpZUFwcCIsImF1ZCI6IkZvb2RpZUFwcCJ9.wdYAW-5omcUYGLBPvNkc_Uml1SoaS34Ejxc5DM8tcB0
+@Test_PlaceId = "ChIJE18nTWiuEmsRUz-zCmu8p8U"
+@Test_Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjZhNDQxOTY5NmQ2ODcyMWE1ZTIxNTY4YiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJ0ZXN0dXNlciIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InRlc3RAZXhhbXBsZS5jb20iLCJleHAiOjE3ODI5NDY5MjcsImlzcyI6IkZvb2RpZUFwcCIsImF1ZCI6IkZvb2RpZUFwcCJ9.c8d_O_miiHslfZg36Wb-FHJUElD09ndJFD_Y8BhXino
 
 ### Register
 POST {{FoodieBackend_HostAddress}}/api/auth/register
@@ -27,12 +27,12 @@ Content-Type: application/json
 Authorization: Bearer {{Test_Token}}
 
 {
-  "placeId": {{Test_PlaceId}},
+  "googlePlaceId": {{Test_PlaceId}},
   "rating": 4.5,
   "notes": "Great spot"
 }
 
-@Test_ReviewId = 6a441ba16d68721a5e21568d
 ### Get review
+@Test_ReviewId = 6a441ba16d68721a5e21568d
 GET {{FoodieBackend_HostAddress}}/api/reviews/{{Test_ReviewId}}
 Authorization: Bearer {{Test_Token}}

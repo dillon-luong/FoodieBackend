@@ -8,14 +8,15 @@ public class GooglePlaceDetails
     [JsonPropertyName("formattedAddress")]
     public required string Address { get; set; }
 
-    public class DisplayName
-    {
-        [JsonPropertyName("Googleplex")]
-        public required string Text { get; set; }
-
-        [JsonPropertyName("languageCode")]
-        public required string LanguageCode { get; set; }
-    }
     [JsonPropertyName("displayName")]
     public required DisplayName Name { get; set; }
+}
+
+public class DisplayName
+{
+    [JsonPropertyName("text")]
+    public required string Text { get; set; }
+
+    [JsonPropertyName("languageCode")]
+    public required string LanguageCode { get; set; }
 }

@@ -8,7 +8,6 @@ public class Review
     [BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = null!;
 
-    [BsonRepresentation(BsonType.ObjectId)]
     [BsonElement("googlePlaceId")]
     public required string GooglePlaceId { get; set; }
 

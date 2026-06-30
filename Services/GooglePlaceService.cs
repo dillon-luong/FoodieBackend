@@ -20,7 +20,7 @@ public class GooglePlaceService
 
     public async Task<GooglePlaceDetailsResponse> GetPlaceDetailsAsync(string placeId)
     {
-        var request = new HttpRequestMessage(HttpMethod.Get, BaseUrl + "/place/" + placeId);
+        var request = new HttpRequestMessage(HttpMethod.Get, BaseUrl + "/places/" + placeId);
         request.Headers.Add("X-Goog-Api-Key", _apiKey);
         request.Headers.Add("X-Goog-FieldMask", "id,formattedAddress,displayName");
 
